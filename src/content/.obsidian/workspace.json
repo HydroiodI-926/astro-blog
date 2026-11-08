@@ -41,12 +41,40 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "posts/图像跟踪 RetinaFace/index.md",
+                "file": "posts/OpenCV操作复习.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "index"
+              "title": "OpenCV操作复习"
+            }
+          },
+          {
+            "id": "59c15f2c0a38d064",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "posts/OpenCV操作复习.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "OpenCV操作复习"
+            }
+          },
+          {
+            "id": "4c6d962585958ffc",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "posts/动态规划 dp复健1.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "动态规划 dp复健1"
             }
           },
           {
@@ -55,30 +83,28 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "posts/数据结构 滑动窗口 单调队列.md",
+                "file": "posts/动态规划 dp复健1.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "数据结构 滑动窗口 单调队列"
+              "title": "动态规划 dp复健1"
             }
           },
           {
             "id": "eeb44baa9671e663",
             "type": "leaf",
             "state": {
-              "type": "markdown",
+              "type": "image",
               "state": {
-                "file": "posts/uv py包管理工具的使用.md",
-                "mode": "source",
-                "source": false
+                "file": "Pasted image 20260925193554.png"
               },
-              "icon": "lucide-file",
-              "title": "uv py包管理工具的使用"
+              "icon": "lucide-image",
+              "title": "Pasted image 20260925193554"
             }
           }
         ],
-        "currentTab": 2
+        "currentTab": 6
       }
     ],
     "direction": "vertical"
@@ -153,7 +179,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "posts/数据结构 并查集.md",
+                "file": "posts/动态规划 dp复健1.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -163,7 +189,7 @@
                 "unlinkedCollapsed": true
               },
               "icon": "links-coming-in",
-              "title": "数据结构 并查集 的反向链接列表"
+              "title": "反向链接"
             }
           },
           {
@@ -228,7 +254,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 300,
+    "width": 200,
     "collapsed": true
   },
   "left-ribbon": {
@@ -242,13 +268,26 @@
       "bases:新建数据库": false
     }
   },
-  "active": "c94d78ee423f954a",
+  "active": "eeb44baa9671e663",
   "lastOpenFiles": [
-    "posts/图像跟踪 RetinaFace/main逐行解释.md",
-    "posts/图像跟踪 RetinaFace/index.md",
-    "posts/面向对象编程大观.md",
+    "posts/uv py包管理工具的使用.md",
+    "posts/动态规划 背包dp.md",
+    "posts/动态规划 dp复健1.md",
     "posts/数据结构 滑动窗口 单调队列.md",
+    "posts/面向对象编程大观.md",
+    "posts/OpenCV操作复习.md",
+    "posts/动态规划 线性dp.md",
     "posts/机器学习工具库入门.md",
+    "posts/11月刷题记录.md",
+    "posts/78周周记.md",
+    "posts/Linux bash脚本练习.md",
+    "posts/图像跟踪 RetinaFace/index.md",
+    "posts/ssh服务器搭建指南byHydroiody/正文.md",
+    "posts/终端美化设置/cover.gif",
+    "posts/C++ lambda表达式 匿名函数.md",
+    "posts/图论 拓扑排序.md",
+    "posts/数据结构 并查集.md",
+    "posts/图像跟踪 RetinaFace/main逐行解释.md",
     "posts/图像跟踪 RetinaFace/images/Pasted image 20261011143128.png",
     "posts/图像跟踪 RetinaFace/images/Pasted image 20261011143034.png",
     "未命名",
@@ -259,31 +298,18 @@
     "posts/图像跟踪 RetinaFace",
     "posts/guide/cover.webp",
     "Pasted image 20260925193554.png",
-    "posts/图论 拓扑排序.md",
-    "posts/动态规划 背包dp.md",
     "posts/动态规划 区间dp.md",
     "posts/字符串 字典树Trie.md",
-    "posts/终端美化设置/cover.gif",
-    "posts/数据结构 并查集.md",
     "posts/数据结构 单调栈.md",
     "posts/数据结构 树状数组.md",
-    "posts/C++ lambda表达式 匿名函数.md",
     "posts/基础 前缀和与差分数组.md",
     "posts/字符串 Manacher.md",
-    "posts/uv py包管理工具的使用.md",
     "2026-09-18.md",
-    "posts/ssh服务器搭建指南byHydroiody/正文.md",
-    "posts/动态规划 线性dp.md",
     "posts/ssh服务器搭建指南byHydroiody/Pasted image 20260110191816.png",
     "posts/ssh服务器搭建指南byHydroiody/e489bdca1415be48962bc85efc6a2cff.png",
     "posts/ssh服务器搭建指南byHydroiody/3f30619d49f4370013fac326fd8f5b3e.png",
     "posts/ssh服务器搭建指南byHydroiody/169d8ef5ac6c033d92d7fa6573c73f1f.png",
     "posts/ssh服务器搭建指南byHydroiody",
-    "posts/Linux bash脚本练习.md",
-    "posts/终端美化设置",
-    "2026-08-02.md",
-    "posts/ack 2026 暑假第一次集训.md",
-    "spec/friends.md",
-    "spec/about.md"
+    "posts/终端美化设置"
   ]
 }

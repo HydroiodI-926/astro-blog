@@ -230,3 +230,6 @@ h, w = frame.shape[:2]
 boxes[:, 0::2] = np.clip(boxes[:, 0::2], 0, w - 1)  
 boxes[:, 1::2] = np.clip(boxes[:, 1::2], 0, h - 1)  
 ```
+
+# target
+- 加入滤波器
