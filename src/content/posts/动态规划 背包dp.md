@@ -222,6 +222,71 @@ int profitableSchemes(int n, int m, vector<int>& g, vector<int>& p) {
 }
 ```
 # 完全背包
+## [P2842 纸币问题 1 - 洛谷](https://www.luogu.com.cn/problem/P2842#ide)
+#### 第一次推导
+对于这个测试点分析
+```in
+3 15
+1 5 11
+```
+基于dfs记忆化搜索解
+```cpp
+const int MAXN = 1e9;
+int n,m;
+
+int dfs(int w,vector<int>& dp){
+	if(w==0){
+		return 0;
+	}
+	if(w<0){
+		return MAXN;  // 剪枝，如果一种凑法超过了总数，那么这个答案是不合规的
+	}
+	if(dp[w]!=MAXN){
+		return dp[w]; // 剪枝，记忆化搜索，由于是自顶向下的，越小的数额肯定会被面额大的纸币先被检索到，因此不用再更新
+	}
+	int x=min(dfs(w-1,dp),min(dfs(w-5,dp),dfs(w-11,dp)))+1;
+	dp[w]=x;
+	return dp[w];
+}
+
+void solve() {
+    cin>>n>>m;
+    vector<int> arr(n);
+    vector<int> dp(m+1,MAXN);
+    for(int i=0;i<n;i++) cin>>arr[i];
+    cout<<dfs(m,dp);
+}
+
+```
+但是这种方式即使通过数组实现对n个面额纸币dfs，很有可能会爆栈，尤其是m很大的时候，此时从自顶向底思考可以转换为自底向顶思考，即能不能从1开始填记忆数组，每次更新每个点的最小答案
+#### 正解
+```cpp
+const int MAXN = 1e9;
+
+int n,m;
+
+void solve() {
+    cin>>n>>m;
+    vector<int> arr(n);
+    vector<int> dp(m+1,MAXN);  // 求最小值的时候将不可达（或暂时）记为最大值
+    for(int i=0;i<n;i++){
+    	cin>>arr[i];
+    }
+    dp[0]=0;
+    for(int i=1;i<=m;i++){
+    	for(int j=0;j<n;j++){
+    		if(arr[j]<=i){ // 防止下面的比较时 re
+    			// 已经记录方案与使用当前这个面额的纸币的方案比较
+    			// 一开始数组标为MAXN，也就是最大值，表示没比较过
+    			dp[i]=min(dp[i],dp[i-arr[j]]+1);
+    		}
+    	}
+    }// o(m*n)
+    cout<<dp[m];
+}
+```
+
+
 ## [B2174 完全背包 - 洛谷](https://www.luogu.com.cn/problem/B2174)
 ## [P1616 疯狂的采药 - 洛谷](https://www.luogu.com.cn/problem/P1616)
 ```cpp

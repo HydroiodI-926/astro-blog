@@ -1,5 +1,5 @@
 ---
-title: 图像跟踪-RetinaFace
+title: 机器学习-基于RetinaFace的图像跟踪
 published: 2026-10-11
 tags:
   - OpenCV
