@@ -184,6 +184,10 @@ class Decoder(nn.Module):
 
 
 
+# 训练结果
+
+![](images/best_prediction.png)
+![](images/training_curves.png)
 # 踩得一些坑
 
 ### 远程连接ssh是用不了conda指令
