@@ -32,6 +32,23 @@ U-net是做图像分割的经典模型之一。最早是为了解决医学图像
 
 ### Encoder模块
 u-net的encoder下采样过程中是通过两层卷积+一层池化提取特征的
+$$  
+\boxed{  
+L_{out}=  
+\left\lfloor  
+\frac{L_{in}+2P-D(K-1)-1}{S}+1  
+\right\rfloor  
+}  
+$$
+
+| 符号        | 含义                 |
+| --------- | ------------------ |
+| $L_{in}$  | 输入尺寸               |
+| $L_{out}$ | 输出尺寸               |
+| $K$       | 卷积核尺寸（Kernel Size） |
+| $S$       | 步长（Stride）         |
+| $P$       | 填充（Padding）        |
+| $D$       | 膨胀率（Dilation）      |
 
 ```python
 class DoubleConv(nn.Module):  
@@ -103,6 +120,23 @@ class Encoder(nn.Module):
 
 ### Decoder模块
 通过转置卷积恢复原图片大小
+
+$$  
+\boxed{  
+L_{out}=(L_{in}-1)S-2P+D(K-1)+O+1  
+}  
+$$
+
+|符号|含义|
+|---|---|
+|$L_{in}$|输入尺寸|
+|$L_{out}$|输出尺寸|
+|$K$|卷积核尺寸|
+|$S$|步长（Stride）|
+|$P$|填充（Padding）|
+|$D$|膨胀率（Dilation）|
+|$O$|输出填充（Output Padding）|
+
 ```python
 class Up(nn.Module):  
     def __init__(self, in_channels, out_channels):  
