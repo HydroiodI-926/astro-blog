@@ -13,7 +13,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "posts/面向对象编程大观/index.md",
+                "file": "posts/数据结构 二叉树与树形问题/index.md",
                 "mode": "source",
                 "source": false
               },
@@ -80,7 +80,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 200
+    "width": 292.5
   },
   "right": {
     "id": "c593817b8a68e555",
@@ -187,13 +187,21 @@
   },
   "active": "4c6d962585958ffc",
   "lastOpenFiles": [
+    "posts/数据结构 二叉树与树形问题/images/Pasted image 20260115162737.png",
+    "posts/数据结构 并查集.md",
+    "posts/数据结构 二叉树与树形问题/index.md",
+    "posts/数据结构 二叉树与树形问题/images",
+    "posts/数据结构 二叉树与树形问题",
+    "posts/11月刷题记录.md",
+    "posts/贪心 1.md",
+    "posts/字符串 字典树Trie.md",
+    "posts/面向对象编程大观/index.md",
     "posts/面向对象编程大观/images/Pasted image 20261210114136.png",
     "posts/面向对象编程大观/images/Pasted image 20261210111225.png",
     "posts/面向对象编程大观/images/Pasted image 20261210111031.png",
     "posts/面向对象编程大观/images/Pasted image 20261210110753.png",
     "posts/面向对象编程大观/images/Pasted image 20261209185953.png",
     "posts/面向对象编程大观/images/download.svg",
-    "posts/面向对象编程大观/index.md",
     "file:C:/Users/10556/Documents/java实验/作业1-Java环境构建与编程基础-题目与答案.md",
     "posts/机器学习 图像分割/index.md",
     "Pasted image 20260925193554.png",
@@ -204,18 +212,15 @@
     "posts/机器学习工具库入门.md",
     "posts/机器学习 图像分割/images/training_curves.png",
     "posts/机器学习 图像分割/images/best_prediction.png",
-    "posts/机器学习 图像分割/images/Pasted image 20261119144002.png",
     "posts/机器学习 图像分割.md",
     "posts/图像跟踪 RetinaFace/index.md",
     "posts/机器学习 图像分割/images",
     "posts/机器学习 图像分割",
     "posts/动态规划 dp复健1.md",
-    "posts/11月刷题记录.md",
     "posts/数据结构 单调栈.md",
     "posts/动态规划 背包dp.md",
     "posts/动态规划 线性dp.md",
     "posts/78周周记.md",
-    "posts/数据结构 并查集.md",
     "posts/uv py包管理工具的使用.md",
     "posts/数据结构 滑动窗口 单调队列.md",
     "posts/OpenCV操作复习.md",
@@ -226,10 +231,7 @@
     "posts/图像跟踪 RetinaFace/main逐行解释.md",
     "posts/图像跟踪 RetinaFace/images",
     "posts/终端美化设置/index.md",
-    "posts/guide/index.md",
     "posts/图像跟踪 RetinaFace",
-    "posts/动态规划 区间dp.md",
-    "posts/字符串 字典树Trie.md",
     "posts/ssh服务器搭建指南byHydroiody",
     "posts/终端美化设置"
   ]
