@@ -13,12 +13,15 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "posts/贪心 1.md",
+                "file": "posts/动态规划 线性dp.md",
                 "mode": "source",
-                "source": false
+                "source": false,
+                "backlinks": null,
+                "propertiesDisplay": null,
+                "inlineTitle": null
               },
               "icon": "lucide-file",
-              "title": "贪心 1"
+              "title": "动态规划 线性dp"
             }
           }
         ]
@@ -187,16 +190,16 @@
   },
   "active": "4c6d962585958ffc",
   "lastOpenFiles": [
+    "posts/数据结构 滑动窗口 单调队列.md",
+    "posts/贪心 1.md",
     "posts/ack 2026 暑假第一次集训.md",
     "posts/字符串 Manacher.md",
     "posts/字符串 字典树Trie.md",
     "posts/图论 拓扑排序.md",
-    "posts/贪心 1.md",
     "posts/数据结构 树状数组.md",
     "posts/数据结构 并查集.md",
     "posts/基础 前缀和与差分数组.md",
     "posts/数据结构 单调栈.md",
-    "posts/数据结构 滑动窗口 单调队列.md",
     "posts/数据结构 二叉树与树形问题/index.md",
     "posts/图像跟踪 RetinaFace/index.md",
     "posts/数据结构 二叉树与树形问题/images/Pasted image 20260115162737.png",

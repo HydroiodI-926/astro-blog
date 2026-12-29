@@ -8,12 +8,22 @@ category: 算法笔记
 ---
 只要一个问题同时满足：最优子结构、无后效性、线性递推，就能进行dp。线性dp在定义状态的时候经常考虑某类有序事件中前若干个子时间的答案，因而它的核心特征是状态按线性顺序递推
 
+| 做题步骤          | 核心任务                |
+| ------------- | ------------------- |
+| ① 读题          | 提取题目中的状态、操作和限制      |
+| ② 定义状态        | 保留影响后续决策的必要信息       |
+| ③ 推导转移        | 枚举所有合法来源，做到不重不漏     |
+| ④ 确定边界        | 区分初始状态、不可达状态，检查数值范围 |
+| ⑤ 确定计算顺序与答案位置 | 保证依赖关系正确，判断哪些终止状态合法 |
+| ⑥ 优化空间        | 根据状态之间的依赖关系进行压缩     |
+
 1. 基础题型
 2. 单序列模型
 3. 双序列模型
 4. 环状序列模型
 5. 矩阵路径模型
 6. 多维状态模型
+7. 状态机dp
 # 基础题型
 ### [53. 最大子数组和](https://leetcode.cn/problems/maximum-subarray/)
 [P1115 最大子段和 - 洛谷](https://www.luogu.com.cn/problem/P1115)
@@ -196,6 +206,27 @@ void solve() {
 ```
 # 单序列模型
 ### [P1091 [NOIP 2004 提高组] 合唱队形 - 洛谷](https://www.luogu.com.cn/problem/P1091)
+
+### **[AtCoder ABC267 D — Index × A (Not Continuous ver.)](https://atcoder.jp/contests/abc267/tasks/abc267_d?lang=en)**
+```cpp
+void solve(){
+    cin>>n>>m;
+    vector<ll> arr(n+1);
+    vector<vector<ll>> dp(m+1,vector<ll>(n+1,MAXN));
+    for(int i=1;i<=n;i++){
+        cin>>arr[i];
+        dp[1][i]=max(dp[1][i-1],arr[i]);
+    }
+    for(int i=2;i<=m;i++){
+        for(int j=i;j<=n;j++){
+            dp[i][j]=max(dp[i][j-1],dp[i-1][j-1]+i*arr[j]);
+        }
+    }
+    cout<<dp[m][n];
+}
+```
+
+
 ## 优化
 ### [P1020 [NOIP 1999 提高组] 导弹拦截 - 洛谷](https://www.luogu.com.cn/problem/P1020)
 需要用到二分维护最长不上升子序列来优化，第二小问用到Dilworth定理通过求最长上升子序列来得到最少需要几台机器拦截导弹，用到greater比较器使得lower_bound在递减序列中使用
@@ -407,6 +438,37 @@ void solve(){
 }
 ```
 
+# 状态机dp
+### **[AtCoder ABC306 D — Poisonous Full-Course（有毒的套餐）](https://atcoder.jp/contests/abc306/tasks/abc306_d?lang=en&utm_source=chatgpt.com)**
+线性dp+状态机+最优化dp问题
+根据题目列出来的状态 做适当处理就可以定义状态
+分析好题目的意思 不重不漏 就能确定好转移方程
+最后分析边界 必要时优化空间
+```cpp
+int n;
+  
+void solve(){
+    cin>>n;
+    vector<int> hi(n+1,0);
+    vector<ll> vi(n+1,0);
+    for(int i=1;i<=n;i++){
+        cin>>hi[i]>>vi[i];
+    }
+    vector<vector<ll>> dp(2,vector<ll>(n+1,0));
+    for(int i=1;i<=n;i++){
+        if(hi[i]==0){
+            dp[0][i]=max(dp[0][i-1],dp[1][i-1])+vi[i];
+            dp[0][i]=max(dp[0][i],dp[0][i-1]);
+            dp[1][i]=dp[1][i-1];
+        }
+        else{
+            dp[0][i]=dp[0][i-1];
+            dp[1][i]=max(dp[0][i-1]+vi[i],dp[1][i-1]);
+        }
+    }
+    cout<<max(dp[0][n],dp[1][n]);
+}
+```
 
 # 进阶dp的优化
 ### [P9242 [蓝桥杯 2023 省 B] 接龙数列 - 洛谷](https://www.luogu.com.cn/problem/P9242)
