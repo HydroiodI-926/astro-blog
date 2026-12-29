@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 210">
+<title>T-perm 顶面交换方向</title>
+<rect width="360" height="210" rx="18" fill="#19293c"/>
+<rect x="116" y="24" width="40" height="40" rx="6" fill="#ffce55"/><rect x="160" y="24" width="40" height="40" rx="6" fill="#ffce55"/><rect x="204" y="24" width="40" height="40" rx="6" fill="#ffce55"/><rect x="116" y="68" width="40" height="40" rx="6" fill="#ffce55"/><rect x="160" y="68" width="40" height="40" rx="6" fill="#ffce55"/><rect x="204" y="68" width="40" height="40" rx="6" fill="#ffce55"/><rect x="116" y="112" width="40" height="40" rx="6" fill="#ffce55"/><rect x="160" y="112" width="40" height="40" rx="6" fill="#ffce55"/><rect x="204" y="112" width="40" height="40" rx="6" fill="#ffce55"/><path d="M131 88h98m-90 -9 -9 9 9 9m82 -18 9 9 -9 9M224 39v98m-9 -90 9 -9 9 9m-18 82 9 9 9 -9" stroke="#19293c" stroke-width="5" fill="none"/><text x="180" y="185" text-anchor="middle" fill="white">FRONT</text>
+</svg>

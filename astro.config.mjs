@@ -1,4 +1,5 @@
 import sitemap from "@astrojs/sitemap";
+import yaml from "@rollup/plugin-yaml";
 import mdx from '@astrojs/mdx';
 import { unified } from '@astrojs/markdown-remark';
 import svelte, { vitePreprocess } from "@astrojs/svelte";
@@ -245,7 +246,7 @@ export default defineConfig({
 		}),
 	},
 	vite: {
-		plugins: [tailwindcss()],
+		plugins: [tailwindcss(), yaml({ include: "**/src/content/cube/algorithms/**/*.{yaml,yml}" })],
 		// 开发环境预打包优化
 				optimizeDeps: {
 			include: [

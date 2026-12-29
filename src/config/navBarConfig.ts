@@ -183,9 +183,9 @@ export const navBarConfig: NavBarConfig = {
 			icon: "material-symbols:person",
 			children: [
 				{
-					name: "English",
-					url: "/english/",
-					icon: "material-symbols:translate",
+					name: "魔方空间",
+					url: "/cube/",
+					icon: "material-symbols:category",
 				},
 				{
 					name: "Anime",

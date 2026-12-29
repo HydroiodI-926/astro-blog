@@ -1,0 +1,58 @@
+---
+import { render } from "astro:content";
+import { Image } from "astro:assets";
+import Markdown from "@components/misc/Markdown.astro";
+import MainGridLayout from "@layouts/MainGridLayout.astro";
+import {
+	cubeEntries,
+	summary,
+	cubeDates,
+	type CubeEntry,
+} from "../../utils/cube";
+export async function getStaticPaths() {
+	return (await cubeEntries()).map((entry) => ({
+		params: { path: summary(entry).path },
+		props: { entry },
+	}));
+}
+interface Props {
+	entry: CubeEntry;
+}
+const { entry } = Astro.props;
+const { title, picture, category, method, cube, tags } = summary(entry);
+const dates = cubeDates(entry);
+const formula = entry.collection === "cubeAlgorithms" ? entry.data : null;
+const Content =
+	entry.collection === "cubeTutorials" ? (await render(entry)).Content : null;
+const difficulty =
+	entry.collection === "cubeTutorials" ? entry.data.difficulty : null;
+---
+<MainGridLayout title={title}>
+<article class="card-base p-5 sm:p-9">
+<a href="/cube/">← 魔方空间</a>
+<h1>{title}</h1>
+<p>{[cube,method,category,difficulty&&({beginner:"入门",intermediate:"进阶",advanced:"高级"})[difficulty],...tags].filter(Boolean).join(" · ")}</p>
+<small>发布 {dates.published}　最后修改 {dates.updated??dates.published}</small>
+{formula&&<>
+{picture&&<Image src={picture} alt={title+" 局面示意图"} width={640} loading="eager"/>}
+{formula.recognition&&<><h2>识别要点</h2><p>{formula.recognition}</p></>}
+{formula.algorithms.map((item,i)=><section>
+<strong>解法 {i+1} {(item.recommended||(!i&&!formula.algorithms.some(a=>a.recommended)))&&"· 推荐"}</strong>
+<code>{item.formula}</code>{item.note&&<p>{item.note}</p>}
+</section>)}
+{formula.tips&&<><h2>练习提示</h2><p>{formula.tips}</p></>}
+</>}
+{Content&&<Markdown class="markdown-content"><Content /></Markdown>}
+</article>
+</MainGridLayout>
+<style>
+article{color:var(--btn-content);overflow-wrap:anywhere;min-width:0}
+a,strong{color:var(--primary)}
+h1,h2{font-weight:700;margin-top:1.2rem;font-size:1.2rem}
+h1{font-size:1.8rem}
+p{line-height:1.9;white-space:pre-line}
+small{display:block;opacity:.75;margin-bottom:1.5rem}
+section{background:var(--btn-regular-bg);padding:1rem;border-radius:1rem;margin:1rem 0}
+code{display:block;user-select:all;font-size:1.2rem;line-height:1.8;margin:.5rem 0}
+article :global(img){width:100%;max-width:640px;height:auto;margin:1rem auto}
+</style>

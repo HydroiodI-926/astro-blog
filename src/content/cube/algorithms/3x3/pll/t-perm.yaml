@@ -1,0 +1,14 @@
+id: 3x3-pll-t
+name: T-perm
+cube: 3x3
+method: CFOP
+category: PLL
+published: 2026-08-20
+image: ./images/t-perm.svg
+algorithms:
+  - formula: "R U R' U' R' F R2 U' R' U' R U R' F'"
+    recommended: true
+    note: 先练前四步，再接后半段，注意 R2 的衔接。
+recognition: 顶面朝上，图下方为前面。右侧两个角块互换，左右两个棱块互换。
+tips: 先在复原的魔方上做一次公式，观察侧面色块。保持朝向再做一次，检查是否复原。
+tags: [两角两棱, 常用]

@@ -45,7 +45,55 @@ const specCollection = defineCollection({
 	loader: glob({ pattern: "**/*.{md,mdx}", base: "./src/content/spec" }),
 	schema: z.object({}),
 });
+const text = z.string().trim().min(1);
+const cubeFields = {
+	cube: text,
+	method: text,
+	category: text,
+	published: z.coerce.date(),
+	tags: z.array(text).default([]),
+};
+
 export const collections = {
+	cubeAlgorithms: defineCollection({
+		loader: glob({
+			base: "./src/content/cube/algorithms",
+			pattern: "**/*.{yaml,yml}",
+			generateId: ({ entry }) => entry,
+		}),
+		schema: ({ image }) =>
+			z.object({
+				...cubeFields,
+				id: text.regex(/^[a-z0-9]+(-[a-z0-9]+)*$/),
+				name: text,
+				image: image().optional(),
+				recognition: text.optional(),
+				tips: text.optional(),
+				algorithms: z
+					.array(
+						z.object({
+							formula: text,
+							recommended: z.boolean().optional(),
+							note: text.optional(),
+						}),
+					)
+					.min(1)
+					.refine(
+						(items) => items.filter((item) => item.recommended).length <= 1,
+						"最多只能推荐一套公式",
+					),
+			}),
+	}),
+	cubeTutorials: defineCollection({
+		loader: glob({ base: "./src/content/cube/tutorials", pattern: "**/*.md" }),
+		schema: ({ image }) =>
+			z.object({
+				...cubeFields,
+				title: text,
+				difficulty: z.enum(["beginner", "intermediate", "advanced"]).optional(),
+				cover: image().optional(),
+			}),
+	}),
 	posts: postsCollection,
 	spec: specCollection,
 };

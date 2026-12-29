@@ -1,0 +1,85 @@
+---
+import MainGridLayout from "@layouts/MainGridLayout.astro";
+import { Image } from "astro:assets";
+import { cubeEntries, summary } from "../../utils/cube";
+const cards = (await cubeEntries()).map(summary);
+const filters = [
+	["kind", "类型"],
+	["cube", "阶数"],
+	["method", "解法"],
+	["category", "公式集"],
+	["tags", "标签"],
+] as const;
+---
+<MainGridLayout title="魔方空间" description="魔方公式库与图文教程">
+<cube-library class="card-base block p-5 sm:p-9">
+<header><div><small>CUBE LIBRARY</small><h1>魔方空间</h1></div>
+<p>{cards.filter(c=>c.kind==="公式").length} 个公式局面 · {cards.filter(c=>c.kind==="教程").length} 篇教程</p></header>
+<form>
+<input type="search" aria-label="搜索魔方内容" placeholder="搜索名称、编号、公式或标签…" />
+<div class="filters">
+{filters.map(([key,label])=><select aria-label={label}><option value="">全部{label}</option>
+{Array.from(new Set(cards.flatMap(c=>c[key]))).sort().map(value=><option>{value}</option>)}</select>)}
+</div>
+</form>
+<div class="summary"><span aria-live="polite">共 {cards.length} 条</span><button type="button">清空筛选</button></div>
+<div class="cards">
+{cards.map(c=><a href={`/cube/${c.path}/`} data-index={JSON.stringify(filters.map(([key])=>[c[key]].flat()))}>
+{c.picture?<Image src={c.picture} width={320} alt="" loading="lazy"/>:<div class="placeholder">{c.category}</div>}
+<div class="info">
+<small>{c.kind}　{c.cube} / {c.method} / {c.category}</small>
+<h2>{c.title}</h2>
+<p class:list={{moves:c.kind==="公式"}}>{c.preview}</p>
+<footer>{c.tags.map(tag=><span>#{tag}</span>)}</footer>
+</div></a>)}
+</div>
+</cube-library>
+</MainGridLayout>
+<script>
+class CubeLibrary extends HTMLElement{
+ connectedCallback(){
+ const form=this.querySelector("form")!;
+ const search=form.querySelector("input")!;
+ const selects=Array.from(form.querySelectorAll("select"));
+ const cards=Array.from(this.querySelectorAll<HTMLAnchorElement>("a[data-index]"),link=>({
+ link, fields:JSON.parse(link.dataset.index!) as string[][],
+ text:(link.textContent+" "+decodeURI(link.pathname)).toLowerCase()
+ }));
+ const update=()=>{
+ const terms=search.value.trim().toLowerCase().split(/\s+/);
+ let count=0;
+ for(const {link,fields,text} of cards){
+ link.hidden=!terms.every(term=>text.includes(term))||selects.some((s,i)=>s.value&&!fields[i].includes(s.value));
+ if(!link.hidden) count++;
+ }
+ this.querySelector("[aria-live]")!.textContent=count?`共 ${count} 条`:"没有匹配的内容";
+ };
+ form.onsubmit=e=>e.preventDefault();
+ form.oninput=update;
+ this.querySelector("button")!.onclick=()=>{form.reset();update()};
+ update();
+ }
+}
+if(!customElements.get("cube-library")) customElements.define("cube-library",CubeLibrary);
+</script>
+<style>
+cube-library{color:var(--btn-content);min-width:0}
+header,.summary,footer{display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap}
+h1,h2{font-size:1.9rem;font-weight:750}
+small,button{color:var(--primary);font-weight:650;letter-spacing:.04em}
+header p,.summary,footer{font-size:.85rem}
+form{margin:1.5rem 0 1rem}
+input,select{background:var(--btn-regular-bg);padding:.75rem;border-radius:.8rem;width:100%;min-width:0}
+option{background:var(--card-bg)}
+.filters,.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,7rem),1fr));gap:.6rem;margin-top:.65rem}
+.cards{grid-template-columns:repeat(auto-fill,minmax(min(100%,16rem),1fr));gap:1rem;margin-top:1rem}
+a{border:1px solid var(--line-divider);border-radius:1rem;overflow:hidden;overflow-wrap:anywhere}
+a:hover,a:focus-visible{border-color:var(--primary)}
+a[hidden]{display:none}
+img,.placeholder{width:100%;height:10rem;object-fit:contain;background:#19293c}
+.placeholder{display:grid;place-items:center;color:white;font-size:2rem}
+.info{padding:1rem}
+h2{font-size:1.24rem;margin:.4rem 0}
+.moves{font-family:monospace}
+footer{justify-content:flex-start;margin-top:1rem;opacity:.75}
+</style>

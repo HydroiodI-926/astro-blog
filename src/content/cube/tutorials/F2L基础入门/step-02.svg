@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 210">
+<title>目标槽位</title>
+<rect width="360" height="210" rx="18" fill="#19293c"/>
+<g stroke="#19293c" stroke-width="4">
+<path fill="#ef6767" d="M76 60h48v48H76z"/><path fill="#528ff9" d="M124 60l28 -18v48l-28 18z"/><path fill="white" d="M76 60l28 -18h48l-28 18z"/>
+<path fill="#ef6767" d="M76 132h48v48H76z"/><path fill="#528ff9" d="M124 132l28 -18v48l-28 18z"/>
+<path fill="#ef6767" d="M212 78h48v48h-48z"/><path fill="#528ff9" d="M278 78h48v48h-48z"/>
+</g><g fill="white" font-size="13" text-anchor="middle"><text x="112" y="26">白红蓝角块</text><text x="112" y="198">红蓝棱块</text><text x="269" y="60">红、蓝中心块</text></g><path stroke="#ffce55" stroke-width="7" d="M269 83v94m-10 -12 10 12 10 -12" fill="none"/><text x="269" y="198" fill="white" text-anchor="middle">目标槽</text>
+</svg>
