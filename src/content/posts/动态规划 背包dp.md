@@ -433,7 +433,7 @@ void solve(int n,int m){
 }
 ```
 # 分组背包
-## [P1757 通天之分组背包 - 洛谷](https://www.luogu.com.cn/problem/P1757)
+### [P1757 通天之分组背包 - 洛谷](https://www.luogu.com.cn/problem/P1757)
 ```cpp
 int n,m;
 vector<int> ag[101],bg[101];
@@ -468,6 +468,35 @@ void solve(){
 }
 ```
 
+### [P1877 [HAOI2012] 音量调节 - 洛谷](https://www.luogu.com.cn/problem/P1877)
+```cpp
+void solve(){
+	cin>>n>>s>>m;
+	vector<vector<int>> dp(n+1,vector<int>(m+1,0));
+	vector<int> arr(n+1,0);
+	for(int i=1;i<=n;i++){
+		cin>>arr[i];
+	}
+	dp[0][s]=1;
+	for(int i=1;i<=n;i++){
+		for(int j=0;j<=m;j++){
+			if(dp[i-1][j]){
+				if(j+arr[i]<=m){
+					dp[i][j+arr[i]]=1;
+				}
+				if(j-arr[i]>=0){
+					dp[i][j-arr[i]]=1;
+				}
+			}
+		}
+	}
+	int ans=-1;
+	for(int i=0;i<=m;i++){
+		if(dp[n][i]) ans=max(ans,i);
+	}
+	cout<<ans;
+}
+```
 
 # 换维dp
 常出现在背包dp的问题中，当数据量异常，原本作为容量的数据很大而原本作为状态的数据很小的时候就得想到换维，如以下例题：
