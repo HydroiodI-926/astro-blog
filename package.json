@@ -6,6 +6,8 @@
     "sync-content": "node scripts/sync-content.js",
     "manifest": "node scripts/generate-content-manifest.mjs",
     "test:manifest": "node --test tests/content-manifest.test.mjs",
+    "test:wikilinks": "node --experimental-strip-types --test tests/wikilinks.test.mjs tests/article-relations.test.mjs",
+    "test:wikilinks:build": "node --test tests/wikilinks-build.test.mjs",
 		"test:post-activity": "node --test tests/post-git-activity.test.mjs",
     "init-content": "node scripts/init-content-repo.js",
     "predev": "node scripts/sync-content.js || true",

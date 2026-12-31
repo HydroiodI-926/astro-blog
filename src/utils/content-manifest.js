@@ -10,7 +10,7 @@ import {
 	writeFileSync,
 } from "node:fs";
 import path from "node:path";
-import { slug as githubSlug } from "github-slugger";
+import { postId } from "./article-relations/vault.js";
 import { parse } from "yaml";
 
 export const CONTENT_MANIFEST_SCHEMA_VERSION = 1;
@@ -393,12 +393,7 @@ function buildDocumentUrl(data, articleRelativePath) {
 			.replace(/^posts\//, "");
 		return { slug, url: `/posts/${slug}/` };
 	}
-	const slug = articleRelativePath
-		.replace(/\.(?:md|mdx)$/i, "")
-		.split("/")
-		.map((segment) => githubSlug(segment))
-		.join("/")
-		.replace(/\/index$/, "");
+	const slug = postId(articleRelativePath, data);
 	return { slug, url: `/posts/${slug}/` };
 }
 
@@ -427,6 +422,7 @@ function buildDocument(articlePath, context) {
 		throw new Error(`文章不在项目或内容仓库中：${articlePath}`);
 	}
 
+	if (data.private === true) return { excluded: true };
 	const { slug, url } = buildDocumentUrl(data, articleRelativePath);
 	const id = `sha256:${sha256(`${context.source.repository}\0${sourcePath}`)}`;
 	return {

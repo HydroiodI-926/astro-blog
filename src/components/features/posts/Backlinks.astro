@@ -1,0 +1,42 @@
+---
+import ListContainer from "@/components/misc/ListContainer.astro";
+import ListDivider from "@/components/misc/ListDivider.astro";
+import Key from "@/i18n/i18nKey";
+import { i18n } from "@/i18n/translation";
+import type { ArticleSummary } from "@/utils/article-relations/types";
+
+interface Props {
+	outgoing: ArticleSummary[];
+	backlinks: ArticleSummary[];
+}
+const { outgoing, backlinks } = Astro.props;
+const sections = [
+	{
+		title: i18n(Key.outgoingLinks),
+		icon: "material-symbols:arrow-outward-rounded",
+		items: outgoing,
+	},
+	{
+		title: i18n(Key.backlinks),
+		icon: "material-symbols:link-rounded",
+		items: backlinks,
+	},
+].filter(({ items }) => items.length);
+---
+
+{sections.length > 0 && (
+	<div class:list={["article-relations grid gap-4 mb-4", { "md:grid-cols-2": sections.length > 1 }]} data-pagefind-ignore>
+		{sections.map(({ title, icon, items }) => (
+			<ListContainer title={title} badge={String(items.length)} icon={icon} class="min-w-0">
+				{items.map((item, index) => (
+					<>
+						{index > 0 && <ListDivider />}
+						<a href={item.url} class="block rounded-lg px-2 py-3 -mx-2 wrap-anywhere text-black/75 dark:text-white/75 transition hover:text-(--primary) hover:bg-black/5 dark:hover:bg-white/5">
+							{item.title}
+						</a>
+					</>
+				))}
+			</ListContainer>
+		))}
+	</div>
+)}

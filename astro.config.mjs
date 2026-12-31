@@ -35,6 +35,7 @@ import { parseDirectiveNode } from "./src/plugins/remark-directive-rehype.js";
 import { remarkEscapeNumericColons } from "./src/plugins/remark-escape-numeric-colons.mjs";
 import { remarkFixGithubAdmonitions } from "./src/plugins/remark-fix-github-admonitions.js";
 import { remarkMermaid } from "./src/plugins/remark-mermaid.js";
+import { remarkWikiLinks, rehypeArticleHeadings } from "./src/plugins/remark-wikilinks.mjs";
 
 // https://astro.build/config
 export default defineConfig({
@@ -188,6 +189,7 @@ export default defineConfig({
 		processor: unified({
 			remarkPlugins: [
 				remarkMath,
+				remarkWikiLinks,
 				remarkContent,
 				remarkFixGithubAdmonitions,
 				remarkDirective,
@@ -206,6 +208,7 @@ export default defineConfig({
 					},
 				],
 				rehypeSlug,
+				rehypeArticleHeadings,
 				rehypeWrapTable,
 				rehypeMermaid,
 				[

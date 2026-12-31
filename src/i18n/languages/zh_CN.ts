@@ -391,6 +391,8 @@ export const zh_CN: Translation = {
 
 	// 相关文章与随机文章
 	[Key.relatedPosts]: "相关文章",
+	[Key.outgoingLinks]: "本文引用",
+	[Key.backlinks]: "引用本文",
 	[Key.randomPosts]: "随机文章",
 	[Key.smartRecommend]: "智能推荐",
 	[Key.randomRecommend]: "随机推荐",

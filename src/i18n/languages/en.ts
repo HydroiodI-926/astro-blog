@@ -405,6 +405,8 @@ export const en: Translation = {
 
 	// Related Posts & Random Posts
 	[Key.relatedPosts]: "Related Posts",
+	[Key.outgoingLinks]: "Outgoing links",
+	[Key.backlinks]: "Backlinks",
 	[Key.randomPosts]: "Random Posts",
 	[Key.smartRecommend]: "Smart",
 	[Key.randomRecommend]: "Random",

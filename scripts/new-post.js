@@ -2,6 +2,7 @@
 
 import fs from "fs";
 import path from "path";
+import { postId } from "../src/utils/article-relations/vault.js";
 
 function getDate() {
 	const today = new Date();
@@ -43,7 +44,8 @@ if (!fs.existsSync(dirPath)) {
 }
 
 const content = `---
-title: ${args[0]}
+title: ${JSON.stringify(args[0])}
+slug: ${JSON.stringify(postId(fileName))}
 published: ${getDate()}
 description: ''
 image: ''

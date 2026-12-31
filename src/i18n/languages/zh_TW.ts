@@ -393,6 +393,8 @@ export const zh_TW: Translation = {
 
 	// 相关文章与随机文章
 	[Key.relatedPosts]: "相關文章",
+	[Key.outgoingLinks]: "本文引用",
+	[Key.backlinks]: "引用本文",
 	[Key.randomPosts]: "隨機文章",
 	[Key.smartRecommend]: "智能推薦",
 	[Key.randomRecommend]: "隨機推薦",

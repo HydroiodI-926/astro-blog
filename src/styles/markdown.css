@@ -6,6 +6,9 @@
   }
 
   :is(h1, h2, h3, h4, h5, h6) {
+    /* 留出顶部导航和 Swup 切换后页面布局变化所需的空间。 */
+    scroll-margin-top: 7.5rem;
+
     .anchor {
       @apply transition -m-0.5 ms-[0.2ch] p-0.5 select-none opacity-0 no-underline;
 
@@ -20,6 +23,18 @@
   }
 
   /* --- 链接 --- */
+  .unresolved-link {
+    color: inherit;
+    opacity: 0.72;
+    text-decoration: underline dotted;
+    text-underline-offset: 0.25em;
+    overflow-wrap: anywhere;
+  }
+
+  a.wikilink {
+    overflow-wrap: anywhere;
+  }
+
   a:not(.no-styling) {
     @apply relative bg-none font-medium text-(--primary)
         underline decoration-(--link-underline) decoration-1 decoration-dashed underline-offset-4;

@@ -5,6 +5,7 @@ import { render } from "astro:content";
 import path from "node:path";
 import Comment from "@components/comment/index.astro";
 import {
+	Backlinks,
 	LastModified,
 	PostMeta,
 	PostNavigation,
@@ -16,6 +17,7 @@ import { ReadingTime, WordCount } from "@components/features/posts/atoms";
 import License from "@components/misc/License.astro";
 import Markdown from "@components/misc/Markdown.astro";
 import MainGridLayout from "@layouts/MainGridLayout.astro";
+import { getArticleRelations } from "@utils/article-relations/runtime";
 import { getRelatedPosts, getSortedPosts } from "@utils/content-utils";
 import { hasCustomPermalink, initPostIdMap } from "@utils/permalink-utils";
 import { getPostPublicDescription } from "@utils/post-card-content";
@@ -95,8 +97,8 @@ export async function getStaticPaths() {
 }
 
 const { entry } = Astro.props;
-const { Content, headings } = await render(entry);
-const { remarkPluginFrontmatter } = await render(entry);
+const { Content, headings, remarkPluginFrontmatter } = await render(entry);
+const relations = (await getArticleRelations(Astro.locals)).forPage(entry.id);
 
 // 获取相关文章
 const relatedPosts = relatedPostsConfig.enable
@@ -322,7 +324,7 @@ const jsonLd = {
 						</Markdown>
 					</Encryptor>
 				) : (
-					<Markdown class="mb-6 markdown-content onload-animation">
+					<Markdown markers={relations.markers} class="mb-6 markdown-content onload-animation">
 						<Content />
 					</Markdown>
 				)
@@ -369,6 +371,8 @@ const jsonLd = {
 			}
 		</div>
 	</div>
+
+	<Backlinks outgoing={relations.outgoing} backlinks={relations.backlinks} />
 
 	<!-- 评论 -->
 	<Comment post={entry} />

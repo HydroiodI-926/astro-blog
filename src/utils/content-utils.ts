@@ -7,7 +7,7 @@ import { getCategoryUrl, getPostUrl } from "@utils/url-utils";
 // // Retrieve posts and sort them by publication date
 async function getRawSortedPosts() {
 	const allBlogPosts = await getCollection("posts", ({ data }) => {
-		return import.meta.env.PROD ? data.draft !== true : true;
+		return !data.private && (!import.meta.env.PROD || !data.draft);
 	});
 
 	const sorted = allBlogPosts.sort((a, b) => {
@@ -83,7 +83,7 @@ export interface Tag {
 
 export async function getTagList(): Promise<Tag[]> {
 	const allBlogPosts = await getCollection<"posts">("posts", ({ data }) => {
-		return import.meta.env.PROD ? data.draft !== true : true;
+		return !data.private && (!import.meta.env.PROD || !data.draft);
 	});
 
 	const countMap: Record<string, number> = {};
@@ -112,7 +112,7 @@ export interface Category {
 
 export async function getCategoryList(): Promise<Category[]> {
 	const allBlogPosts = await getCollection<"posts">("posts", ({ data }) => {
-		return import.meta.env.PROD ? data.draft !== true : true;
+		return !data.private && (!import.meta.env.PROD || !data.draft);
 	});
 	const count: Record<string, number> = {};
 	allBlogPosts.forEach((post: { data: { category: string | null } }) => {
@@ -296,7 +296,7 @@ export async function getRelatedPosts(
 	};
 
 	const allPosts = await getCollection<"posts">("posts", ({ data }) => {
-		return import.meta.env.PROD ? data.draft !== true : true;
+		return !data.private && (!import.meta.env.PROD || !data.draft);
 	});
 
 	// 排除自身和加密文章

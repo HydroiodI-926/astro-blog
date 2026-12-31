@@ -12,6 +12,7 @@ import Image from "@components/atoms/Image/Image.astro";
 import Comment from "@components/comment/index.astro";
 import Encryptor from "@components/features/auth/Encryptor.astro";
 import {
+	Backlinks,
 	LastModified,
 	PostMeta,
 	PostNavigation,
@@ -21,6 +22,7 @@ import Markdown from "@components/misc/Markdown.astro";
 import I18nKey from "@i18n/i18nKey";
 import { i18n } from "@i18n/translation";
 import MainGridLayout from "@layouts/MainGridLayout.astro";
+import { getArticleRelations } from "@utils/article-relations/runtime";
 import { getSortedPosts } from "@utils/content-utils";
 import {
 	generatePermalinkSlug,
@@ -74,9 +76,8 @@ export async function getStaticPaths() {
 }
 
 const { entry } = Astro.props;
-const { Content, headings } = await render(entry);
-
-const { remarkPluginFrontmatter } = await render(entry);
+const { Content, headings, remarkPluginFrontmatter } = await render(entry);
+const relations = (await getArticleRelations(Astro.locals)).forPage(entry.id);
 
 // 处理加密逻辑
 const isEncrypted = !!(entry.data.encrypted && entry.data.password);
@@ -235,7 +236,7 @@ const jsonLd = {
 					</Encryptor>
 				) : (
 					<>
-						<Markdown class="mb-6 markdown-content onload-animation">
+						<Markdown markers={relations.markers} class="mb-6 markdown-content onload-animation">
 							<Content />
 						</Markdown>
 						{licenseConfig.enable && (
@@ -255,6 +256,8 @@ const jsonLd = {
 			}
 		</div>
 	</div>
+
+	<Backlinks outgoing={relations.outgoing} backlinks={relations.backlinks} />
 
 	<!-- 评论 -->
 	<Comment post={entry} />

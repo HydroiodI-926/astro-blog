@@ -1,5 +1,6 @@
 {
-  "newLinkFormat": "relative",
+  "newLinkFormat": "shortest",
   "attachmentFolderPath": "./images",
-  "useMarkdownLinks": true
+  "useMarkdownLinks": false,
+  "alwaysUpdateLinks": true
 }

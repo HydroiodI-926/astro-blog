@@ -1,11 +1,23 @@
 import assert from "node:assert/strict";
+import { createRequire } from "node:module";
 import { describe, it } from "node:test";
+import { fileURLToPath } from "node:url";
 
-import {
-	ENCRYPTED_POST_HOME_CONTENT,
-	getPostHomeContent,
-	getPostPublicDescription,
-} from "../src/utils/post-card-content.ts";
+// Use Astro's Vite resolver for the same alias and translation modules as the card.
+const { runnerImport } = createRequire(import.meta.resolve("astro"))("vite");
+const src = fileURLToPath(new URL("../src/", import.meta.url));
+const load = async (file: string) =>
+	(
+		await runnerImport(src + file, {
+			configFile: false,
+			resolve: { alias: { "@": src.slice(0, -1) } },
+		})
+	).module;
+const { getPostHomeContent, getPostPublicDescription } = await load(
+	"utils/post-card-content.ts",
+);
+const { i18n } = await load("i18n/translation.ts");
+const ENCRYPTED_POST_HOME_CONTENT = i18n("postEncryptedMessage");
 
 describe("getPostHomeContent", () => {
 	it("hides post content by default when a password is set", () => {

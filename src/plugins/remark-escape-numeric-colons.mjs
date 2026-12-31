@@ -24,7 +24,10 @@ export function remarkEscapeNumericColons() {
 		);
 	}
 
-	this.parser = function parseWithEscapedNumericColons(source) {
-		return parser(escapeNumericColons(String(source)));
+	this.parser = function parseWithEscapedNumericColons(source, file) {
+		const parsed = escapeNumericColons(String(source));
+		// AST offsets refer to this string, which may differ from the VFile.
+		if (file && parsed !== String(source)) file.data.numericColonSource = parsed;
+		return parser(parsed, file);
 	};
 }

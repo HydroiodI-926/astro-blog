@@ -1,6 +1,7 @@
 ---
 import { render } from "astro:content";
 import { getPostHomeContent } from "@utils/post-card-content";
+import { getArticleRelations } from "@utils/article-relations/runtime";
 import { Icon } from "astro-icon/components";
 
 import { getFileDirFromPath, getPostUrl, getTagUrl } from "@/utils/url-utils";
@@ -34,9 +35,15 @@ const hasCover = image !== undefined && image !== null && image !== "";
 const coverWidth = "28%";
 
 const { remarkPluginFrontmatter } = await render(entry);
+const refs = remarkPluginFrontmatter.articleLinks;
+const markers = !description && refs?.some((ref: { type: string; rewrite?: boolean }) => ref.type === "wikilink" || ref.rewrite)
+	? (await getArticleRelations(Astro.locals)).forPage(entry.id).markers
+	: undefined;
+// An automatically generated excerpt may repeat a bare excluded target.
+const redactExcerpt = markers && [...markers.values()].some((target) => target.redact);
 const homeContent = getPostHomeContent(
 	{ description, hideHomeContent, password },
-	remarkPluginFrontmatter.excerpt,
+	redactExcerpt ? "" : remarkPluginFrontmatter.excerpt,
 );
 ---
 

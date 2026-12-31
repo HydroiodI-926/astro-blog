@@ -408,6 +408,8 @@ export const ja: Translation = {
 
 	// 関連した投稿とランダムな投稿
 	[Key.relatedPosts]: "関連した投稿",
+	[Key.outgoingLinks]: "この記事からのリンク",
+	[Key.backlinks]: "この記事へのリンク",
 	[Key.randomPosts]: "ランダムな投稿",
 	[Key.smartRecommend]: "スマート",
 	[Key.randomRecommend]: "ランダム",

@@ -1,9 +1,15 @@
 ---
+import { renderWikiLinks } from "@/utils/article-relations/render-links";
+import type { WikiRender } from "@/utils/article-relations/types";
 
 interface Props {
 	class: string;
+	markers?: ReadonlyMap<number, WikiRender>;
 }
-const className = Astro.props.class;
+const { class: className, markers } = Astro.props;
+const resolved = markers?.size
+	? renderWikiLinks(await Astro.slots.render("default"), markers)
+	: undefined;
 ---
 
 <div
@@ -12,7 +18,7 @@ const className = Astro.props.class;
 >
 	<!--<div class="prose dark:prose-invert max-w-none custom-md">-->
 	<!--<div class="max-w-none custom-md">-->
-	<slot />
+	{resolved === undefined ? <slot /> : <Fragment set:html={resolved} />}
 </div>
 
 <script>

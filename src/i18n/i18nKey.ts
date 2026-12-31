@@ -383,6 +383,8 @@ enum I18nKey {
 
 	// 相关文章与随机文章
 	relatedPosts = "relatedPosts",
+	outgoingLinks = "outgoingLinks",
+	backlinks = "backlinks",
 	randomPosts = "randomPosts",
 	smartRecommend = "smartRecommend",
 	randomRecommend = "randomRecommend",
