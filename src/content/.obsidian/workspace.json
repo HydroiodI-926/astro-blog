@@ -11,17 +11,17 @@
             "id": "4c6d962585958ffc",
             "type": "leaf",
             "state": {
-              "type": "markdown",
+              "type": "canvas",
               "state": {
-                "file": "posts/数据结构 滑动窗口 单调队列.md",
-                "mode": "source",
-                "source": false,
-                "backlinks": null,
-                "propertiesDisplay": null,
-                "inlineTitle": null
+                "file": "未命名.canvas",
+                "viewState": {
+                  "x": -17.13953878705064,
+                  "y": 30.534373256181706,
+                  "zoom": -0.793059067674137
+                }
               },
-              "icon": "lucide-file",
-              "title": "数据结构 滑动窗口 单调队列"
+              "icon": "lucide-layout-dashboard",
+              "title": "未命名"
             }
           }
         ]
@@ -190,17 +190,20 @@
   },
   "active": "4c6d962585958ffc",
   "lastOpenFiles": [
+    "posts/字符串 字典树Trie/index.md",
+    "posts/字符串 字典树Trie/images/Pasted image 20260925193554.png",
+    "posts/字符串 字典树Trie/images",
+    "posts/字符串 字典树Trie",
+    "posts/数据结构 二叉树与树形问题/index.md",
+    "posts/数据结构 滑动窗口 单调队列.md",
     "posts/数据结构 并查集.md",
     "posts/数据结构 单调栈.md",
     "posts/面向对象编程大观/index.md",
-    "posts/数据结构 二叉树与树形问题/index.md",
-    "posts/数据结构 滑动窗口 单调队列.md",
     "posts/动态规划 背包dp.md",
     "posts/动态规划 线性dp.md",
     "posts/贪心 1.md",
     "posts/ack 2026 暑假第一次集训.md",
     "posts/字符串 Manacher.md",
-    "posts/字符串 字典树Trie.md",
     "posts/图论 拓扑排序.md",
     "posts/数据结构 树状数组.md",
     "posts/基础 前缀和与差分数组.md",
@@ -217,7 +220,6 @@
     "posts/面向对象编程大观/images/download.svg",
     "file:C:/Users/10556/Documents/java实验/作业1-Java环境构建与编程基础-题目与答案.md",
     "posts/机器学习 图像分割/index.md",
-    "Pasted image 20260925193554.png",
     "未命名.canvas",
     "posts/面向对象编程大观/images",
     "posts/图像跟踪 RetinaFace/images/Pasted image 20261011143034.png",
@@ -232,10 +234,7 @@
     "posts/uv py包管理工具的使用.md",
     "posts/OpenCV操作复习.md",
     "posts/Linux bash脚本练习.md",
-    "posts/ssh服务器搭建指南byHydroiody/正文.md",
     "posts/图像跟踪 RetinaFace/images",
-    "posts/图像跟踪 RetinaFace",
-    "posts/ssh服务器搭建指南byHydroiody",
-    "posts/终端美化设置"
+    "posts/图像跟踪 RetinaFace"
   ]
 }
