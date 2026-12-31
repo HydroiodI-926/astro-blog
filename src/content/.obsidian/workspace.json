@@ -11,17 +11,17 @@
             "id": "4c6d962585958ffc",
             "type": "leaf",
             "state": {
-              "type": "canvas",
+              "type": "markdown",
               "state": {
-                "file": "未命名.canvas",
-                "viewState": {
-                  "x": -17.13953878705064,
-                  "y": 30.534373256181706,
-                  "zoom": -0.793059067674137
-                }
+                "file": "posts/字符串 字典树Trie/index.md",
+                "mode": "source",
+                "source": true,
+                "backlinks": null,
+                "propertiesDisplay": null,
+                "inlineTitle": null
               },
-              "icon": "lucide-layout-dashboard",
-              "title": "未命名"
+              "icon": "lucide-file",
+              "title": "index"
             }
           }
         ]
@@ -190,6 +190,7 @@
   },
   "active": "4c6d962585958ffc",
   "lastOpenFiles": [
+    "未命名.canvas",
     "posts/字符串 字典树Trie/index.md",
     "posts/字符串 字典树Trie/images/Pasted image 20260925193554.png",
     "posts/字符串 字典树Trie/images",
@@ -220,7 +221,6 @@
     "posts/面向对象编程大观/images/download.svg",
     "file:C:/Users/10556/Documents/java实验/作业1-Java环境构建与编程基础-题目与答案.md",
     "posts/机器学习 图像分割/index.md",
-    "未命名.canvas",
     "posts/面向对象编程大观/images",
     "posts/图像跟踪 RetinaFace/images/Pasted image 20261011143034.png",
     "posts/面向对象编程大观",
