@@ -1,5 +1,6 @@
 import { type CollectionEntry, getCollection, render } from "astro:content";
 import { siteConfig } from "@/config";
+import { buildGraph, type Graph } from "../knowledge-graph/graph";
 import { getPostUrl, getPostUrlBySlug } from "../url-utils";
 import { ArticleIndex, isPublicArticle } from "./article-index";
 import { LinkResolver } from "./link-resolver";
@@ -146,9 +147,22 @@ async function buildRelations() {
 		summaries.set(id, { id, title, url });
 	const list = (ids: string[]) =>
 		[...new Set(ids)].flatMap((id) => summaries.get(id) ?? []);
+	let graph: Graph | undefined;
 	return {
 		relations,
 		getArticles: () => [...summaries.values()],
+		getGraph() {
+			graph ??= buildGraph(
+				[...summaries.values()],
+				relations.getAllRelations(),
+				new Map(
+					posts
+						.filter((post) => summaries.has(post.id))
+						.map((post) => [post.id, post.data]),
+				),
+			);
+			return graph;
+		},
 		forPage(id: string) {
 			return {
 				markers: markers.get(id),

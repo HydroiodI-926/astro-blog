@@ -1,0 +1,13 @@
+---
+import GraphPanel from "@components/features/graph/GraphPanel.svelte";
+import MainGridLayout from "@layouts/MainGridLayout.astro";
+import { getArticleRelations } from "@utils/article-relations/runtime";
+
+const graph = (await getArticleRelations(Astro.locals)).getGraph();
+---
+
+<MainGridLayout title="知识图谱" description="从笔记之间的引用出发，探索相关知识。">
+	<div data-pagefind-ignore>
+		<GraphPanel client:load graph={graph} />
+	</div>
+</MainGridLayout>

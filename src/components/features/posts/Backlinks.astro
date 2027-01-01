@@ -3,13 +3,18 @@ import ListContainer from "@/components/misc/ListContainer.astro";
 import ListDivider from "@/components/misc/ListDivider.astro";
 import Key from "@/i18n/i18nKey";
 import { i18n } from "@/i18n/translation";
+import { getArticleRelations } from "@/utils/article-relations/runtime";
 import type { ArticleSummary } from "@/utils/article-relations/types";
+import { neighborhood } from "@/utils/knowledge-graph/graph";
+import { url } from "@/utils/url-utils";
+import GraphPanel from "../graph/GraphPanel.svelte";
 
 interface Props {
+	articleId: string;
 	outgoing: ArticleSummary[];
 	backlinks: ArticleSummary[];
 }
-const { outgoing, backlinks } = Astro.props;
+const { articleId, outgoing, backlinks } = Astro.props;
 const sections = [
 	{
 		title: i18n(Key.outgoingLinks),
@@ -22,7 +27,20 @@ const sections = [
 		items: backlinks,
 	},
 ].filter(({ items }) => items.length);
+const localGraph = sections.length
+	? neighborhood(
+			(await getArticleRelations(Astro.locals)).getGraph(),
+			articleId,
+			3,
+		)
+	: null;
 ---
+
+{localGraph && (
+	<div class="mb-4" data-pagefind-ignore>
+		<GraphPanel client:visible graph={localGraph} center={articleId} graphUrl={url("/graph/")} />
+	</div>
+)}
 
 {sections.length > 0 && (
 	<div class:list={["article-relations grid gap-4 mb-4", { "md:grid-cols-2": sections.length > 1 }]} data-pagefind-ignore>

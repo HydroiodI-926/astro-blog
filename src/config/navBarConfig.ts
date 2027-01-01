@@ -130,6 +130,11 @@ export const navBarConfig: NavBarConfig = {
 	links: [
 		// 预设链接：首页
 		LinkPreset.Home,
+		{
+			name: "知识图谱",
+			url: "/graph/",
+			icon: "mdi:graph-outline",
+		},
 
 		// 自定义一级下拉菜单示例：外部链接集合
 		{

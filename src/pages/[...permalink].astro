@@ -257,7 +257,7 @@ const jsonLd = {
 		</div>
 	</div>
 
-	<Backlinks outgoing={relations.outgoing} backlinks={relations.backlinks} />
+	<Backlinks articleId={entry.id} outgoing={relations.outgoing} backlinks={relations.backlinks} />
 
 	<!-- 评论 -->
 	<Comment post={entry} />

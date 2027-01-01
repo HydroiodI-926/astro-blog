@@ -84,16 +84,19 @@ const config = {
 
 		function setupLazyLoad() {
 			const container = document.getElementById(GISCUS_CONTAINER_ID);
-			if (!container) {
+			if (!container || container.querySelector("script, iframe")) {
 				return;
 			}
 
+			// Swup and mizuki:page:loaded can both schedule this for one visit.
+			observer?.disconnect();
 			observer = new IntersectionObserver(
-				(entries) => {
+				(entries, active) => {
+					if (active !== observer || !container.isConnected) return;
 					if (entries[0].isIntersecting) {
-						observer.disconnect();
+						active.disconnect();
 						observer = null;
-						initGiscus();
+						if (!container.querySelector("script, iframe")) initGiscus();
 					}
 				},
 				{ rootMargin: ROOT_MARGIN },

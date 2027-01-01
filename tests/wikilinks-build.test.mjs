@@ -133,6 +133,31 @@ export default config;`,
 	const source = parse(read("posts/来源/index.html"));
 	const body = source.querySelector("#post-container .custom-md");
 	const target = parse(read("deep/article/index.html"));
+	const board = parse(read("graph/index.html"));
+	const panel = board.querySelector(".graph");
+	assert.match(panel.querySelector(".stats").text, /5 篇笔记 · 3 条引用/);
+	assert.equal(panel.querySelectorAll(".list a").length, 5);
+	assert.ok(panel.querySelector('a[href="/astro-blog/deep/article/"]'));
+	assert.ok(board.querySelector('a[href="/astro-blog/graph/"]'));
+	assert.doesNotMatch(
+		panel.closest("astro-island").getAttribute("props"),
+		/秘密标题|隐藏文件|草稿|加密|未解析|src\/content|\.mdx?\b/,
+	);
+	assert.match(source.querySelector(".graph.local .stats").text, /3 篇笔记/);
+	assert.match(
+		target.querySelector(".graph.local .jump").getAttribute("href"),
+		/^\/astro-blog\/graph\/\?focus=/,
+	);
+	assert.equal(
+		parse(read("posts/甲/同名/index.html")).querySelector(".graph.local"),
+		null,
+	);
+	assert.equal(
+		parse(read("index.html")).querySelector(
+			"astro-island[component-url*=GraphPanel]",
+		),
+		null,
+	);
 	const links = body.querySelectorAll("a.wikilink");
 	const images = body.querySelectorAll("img.wiki-image");
 	assert.equal(images.length, 4, body.innerHTML);
@@ -239,6 +264,14 @@ export default config;`,
 		(updated.stdout + updated.stderr).slice(-2000),
 	);
 	const cached = parse(read("posts/来源/index.html"));
+	const nextBoard = parse(read("graph/index.html"));
+	assert.match(
+		nextBoard.querySelector(".graph .stats").text,
+		/5 篇笔记 · 2 条引用/,
+	);
+	assert.ok(
+		nextBoard.querySelector('.graph a[href="/astro-blog/posts/moved/"]'),
+	);
 	assert.equal(cached.querySelectorAll(".custom-md img.wiki-image").length, 5);
 	assert.equal(
 		cached.querySelectorAll('.custom-md a[href="/astro-blog/posts/ordinary/"]')
